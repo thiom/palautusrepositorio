@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kivi · paperi · sakset</title>
+  <link rel="stylesheet" href="/static/main.css">
+</head>
+
+<body>
+  <nav class="top-bar">
+    <div class="nav-left">{% block nav_left %}{% endblock %}</div>
+    <div class="nav-center"><span class="brand">kivi · paperi · sakset</span></div>
+    <div class="nav-right">{% block nav_right %}{% endblock %}</div>
+  </nav>
+
+  <main>
+  {% block content %}{% endblock %}
+  </main>
+</body>
+
+</html>

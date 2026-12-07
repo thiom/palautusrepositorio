@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>valitse vastustaja</h1>
+<form method="post" action="/uusi" class="choices">
+  <button class="button" name="tyyppi" value="a">ihminen</button>
+  <button class="button" name="tyyppi" value="b">tekoäly</button>
+  <button class="button" name="tyyppi" value="c">parannettu tekoäly</button>
+</form>
+{% endblock %}

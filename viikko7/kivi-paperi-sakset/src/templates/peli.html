@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block nav_right %}
+<form method="post" action="/lopeta">
+  <button class="text-button">lopeta</button>
+</form>
+{% endblock %}
+
+{% block content %}
+<h1>{{ otsikko }}</h1>
+<form method="post" action="/siirto" class="choices">
+  {% for koodi, nimi in siirrot.items() %}
+  <button class="button" name="siirto" value="{{ koodi }}">{{ nimi }}</button>
+  {% endfor %}
+</form>
+
+<p class="score">{{ tuomari.ekan_pisteet }} – {{ tuomari.tokan_pisteet }} · tasapelit {{ tuomari.tasapelit }}</p>
+{% if edellinen %}
+<p class="muted">{{ edellinen }}</p>
+{% endif %}
+{% endblock %}
