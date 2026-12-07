@@ -2,18 +2,10 @@
 
 {% block content %}
 <h1>valitse vastustaja</h1>
-<form method="post" action="/uusi">
-  <div class="choices">
-    <button class="button" name="tyyppi" value="a">ihminen</button>
-    <button class="button" name="tyyppi" value="b">tekoäly</button>
-    <button class="button" name="tyyppi" value="c">parannettu tekoäly</button>
-  </div>
-  <fieldset class="goal-choice">
-    <legend>voittoja</legend>
-    {% for raja in voittorajat %}
-    <input type="radio" name="voittoja" id="voittoja-{{ raja }}" value="{{ raja }}"{% if raja == oletus %} checked{% endif %} />
-    <label for="voittoja-{{ raja }}">{{ raja }}</label>
-    {% endfor %}
-  </fieldset>
+<form method="post" action="/uusi" class="choices">
+  <button class="button" name="tyyppi" value="a">ihminen</button>
+  <button class="button" name="tyyppi" value="b">tekoäly</button>
+  <button class="button" name="tyyppi" value="c">parannettu tekoäly</button>
 </form>
+<p class="goal">{{ saanto }}</p>
 {% endblock %}

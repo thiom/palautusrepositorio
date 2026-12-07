@@ -4,14 +4,13 @@ import secrets
 from flask import Flask, redirect, render_template, request, session
 
 from luo_peli import luo_peli
-from tuomari import EKA, OLETUS_VOITTOJA, TASAPELI
+from tuomari import EKA, JOHTO_VAHINTAAN, TASAPELI, VOITTOJA_VAHINTAAN
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
 
 KAKSINPELI = "a"
 SIIRROT = {"k": "kivi", "p": "paperi", "s": "sakset"}
-VOITTORAJAT = (3, 5, 10)
 
 # tekoälyjen muisti ei mahdu sessioon, joten pelit ovat palvelimen muistissa
 pelit = {}
@@ -19,6 +18,13 @@ pelit = {}
 
 def nykyinen_peli():
     return pelit.get(session.get("peli"))
+
+
+def saanto():
+    return (
+        f"voittaja tarvitsee vähintään {VOITTOJA_VAHINTAAN} voittoa"
+        f" ja {JOHTO_VAHINTAAN} voiton johdon"
+    )
 
 
 def pelin_voittaja(kaksinpeli, tuomari):
@@ -55,18 +61,13 @@ def kierroksen_kuvaus(kaksinpeli, ekan_siirto, tokan_siirto, tulos):
 
 @app.get("/")
 def alku():
-    return render_template("alku.html", voittorajat=VOITTORAJAT, oletus=OLETUS_VOITTOJA)
+    return render_template("alku.html", saanto=saanto())
 
 
 @app.post("/uusi")
 def uusi():
     tyyppi = request.form.get("tyyppi", "")
-    voittoja = request.form.get("voittoja", type=int)
-
-    if voittoja not in VOITTORAJAT:
-        voittoja = OLETUS_VOITTOJA
-
-    peli = luo_peli(tyyppi, voittoja)
+    peli = luo_peli(tyyppi)
 
     if peli is None:
         return redirect("/")
@@ -100,6 +101,7 @@ def peli_sivu():
     return render_template(
         "peli.html",
         otsikko=otsikko,
+        saanto=saanto(),
         siirrot=SIIRROT,
         tuomari=peli.tuomari,
         edellinen=session.get("edellinen"),

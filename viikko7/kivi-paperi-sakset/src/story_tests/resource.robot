@@ -34,12 +34,6 @@ Start Game Against
     Go To  ${HOME_URL}
     Choose  ${vastustaja}
 
-Start Game To Wins
-    [Arguments]  ${vastustaja}  ${voittoja}
-    Go To  ${HOME_URL}
-    Click  .goal-choice label >> text="${voittoja}"
-    Choose  ${vastustaja}
-
 Heading Should Be
     [Arguments]  ${teksti}
     Get Text  h1  ==  ${teksti}
@@ -61,6 +55,14 @@ Game Should Be Over
     Get Text  .winner  ==  ${voittaja}
     Score Should Be  ${tilanne}
     Get Element Count  .choices  ==  0
+
+First Player Wins Rounds
+    [Arguments]  ${kierroksia}
+    Play Two Player Rounds  ${kierroksia}  kivi  sakset
+
+Second Player Wins Rounds
+    [Arguments]  ${kierroksia}
+    Play Two Player Rounds  ${kierroksia}  sakset  kivi
 
 Play Two Player Rounds
     [Arguments]  ${kierroksia}  ${ekan_siirto}  ${tokan_siirto}

@@ -2,14 +2,15 @@ TASAPELI = "tasapeli"
 EKA = "eka"
 TOKA = "toka"
 
-# peli päättyy oletuksena, kun jompikumpi saa näin monta voittoa
-OLETUS_VOITTOJA = 5
+# peli päättyy, kun jommallakummalla on vähintään näin monta voittoa
+# ja vähintään näin monen voiton johto
+VOITTOJA_VAHINTAAN = 3
+JOHTO_VAHINTAAN = 2
 
 
 # Luokka pitää kirjaa ensimmäisen ja toisen pelaajan pisteistä sekä tasapelien määrästä.
 class Tuomari:
-    def __init__(self, voittoja_tarvitaan=OLETUS_VOITTOJA):
-        self.voittoja_tarvitaan = voittoja_tarvitaan
+    def __init__(self):
         self.ekan_pisteet = 0
         self.tokan_pisteet = 0
         self.tasapelit = 0
@@ -27,9 +28,9 @@ class Tuomari:
 
     # palauttaa EKA tai TOKA, jos jompikumpi on voittanut pelin, muuten None
     def voittaja(self):
-        if self.ekan_pisteet >= self.voittoja_tarvitaan:
+        if self._voittaa(self.ekan_pisteet, self.tokan_pisteet):
             return EKA
-        if self.tokan_pisteet >= self.voittoja_tarvitaan:
+        if self._voittaa(self.tokan_pisteet, self.ekan_pisteet):
             return TOKA
         return None
 
@@ -38,6 +39,10 @@ class Tuomari:
 
     def __str__(self):
         return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
+
+    # sisäinen metodi, joka tarkastaa riittävätkö pisteet pelin voittoon
+    def _voittaa(self, omat, vastustajan):
+        return omat >= VOITTOJA_VAHINTAAN and omat - vastustajan >= JOHTO_VAHINTAAN
 
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
     def _tasapeli(self, eka, toka):

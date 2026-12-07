@@ -4,47 +4,22 @@ Suite Setup     Open And Configure Browser
 Suite Teardown  Close Browser
 Test Setup      Open Front Page In New Session
 
+*** Variables ***
+${SAANTO}  voittaja tarvitsee vähintään 3 voittoa ja 2 voiton johdon
+
 *** Test Cases ***
-Front page offers 3, 5 and 10 wins with 5 chosen
-    Get Text  .goal-choice  *=  voittoja
-    Get Element Count  .goal-choice input  ==  3
-    Get Checkbox State  id=voittoja-5  ==  checked
-    Get Checkbox State  id=voittoja-3  ==  unchecked
+Front page tells the rule
+    Get Text  .goal  ==  ${SAANTO}
 
-Game is played to five wins by default
+Game page tells the rule
     Start Game Against  ihminen
-    Get Text  .goal  ==  pelataan 5 voittoon
+    Get Text  .goal  ==  ${SAANTO}
 
-Game ends after three wins when three is chosen
-    Start Game To Wins  ihminen  3
-    Get Text  .goal  ==  pelataan 3 voittoon
-    Play Two Player Rounds  2  kivi  sakset
-    Heading Should Be  pelaaja 1
-    Play Two Player Rounds  1  kivi  sakset
-    Game Should Be Over  pelaaja 1 voitti pelin  3 – 0 · tasapelit 0
-
-Game continues after five wins when ten is chosen
-    Start Game To Wins  ihminen  10
-    Get Text  .goal  ==  pelataan 10 voittoon
-    Play Two Player Rounds  9  sakset  kivi
-    Heading Should Be  pelaaja 1
-    Score Should Be  0 – 9 · tasapelit 0
-    Play Two Player Rounds  1  sakset  kivi
-    Game Should Be Over  pelaaja 2 voitti pelin  0 – 10 · tasapelit 0
-
-Computer game can be played to three wins
-    Start Game To Wins  tekoäly  3
-    # the computer plays paperi, sakset and kivi in turn
-    FOR  ${siirto}  IN  sakset  kivi  paperi
-        Choose  ${siirto}
-    END
-    Game Should Be Over  voitit pelin  3 – 0 · tasapelit 0
-
-Game continues after four wins
+Game continues after two wins
     Start Game Against  ihminen
-    Play Two Player Rounds  4  kivi  sakset
+    First Player Wins Rounds  2
     Heading Should Be  pelaaja 1
-    Score Should Be  4 – 0 · tasapelit 0
+    Score Should Be  2 – 0 · tasapelit 0
 
 Ties do not end the game
     Start Game Against  ihminen
@@ -52,49 +27,63 @@ Ties do not end the game
     Heading Should Be  pelaaja 1
     Score Should Be  0 – 0 · tasapelit 6
 
-Game ends when the first player gets five wins
+Game ends at three wins with a lead of two
     Start Game Against  ihminen
-    Play Two Player Rounds  5  kivi  sakset
-    Game Should Be Over  pelaaja 1 voitti pelin  5 – 0 · tasapelit 0
+    First Player Wins Rounds  3
+    Game Should Be Over  pelaaja 1 voitti pelin  3 – 0 · tasapelit 0
     Previous Round Should Be  pelaaja 1: kivi · pelaaja 2: sakset · pelaaja 1 voitti
 
-Game ends when the second player gets five wins
+Game continues at three wins with a lead of one
     Start Game Against  ihminen
-    Play Two Player Rounds  2  kivi  sakset
-    Play Two Player Rounds  5  sakset  kivi
-    Game Should Be Over  pelaaja 2 voitti pelin  2 – 5 · tasapelit 0
+    Second Player Wins Rounds  2
+    First Player Wins Rounds  3
+    Heading Should Be  pelaaja 1
+    Score Should Be  3 – 2 · tasapelit 0
+    First Player Wins Rounds  1
+    Game Should Be Over  pelaaja 1 voitti pelin  4 – 2 · tasapelit 0
 
-Game ends when the player beats the computer five times
+Game continues until one player is two wins ahead
+    Start Game Against  ihminen
+    FOR  ${_}  IN RANGE  4
+        First Player Wins Rounds  1
+        Second Player Wins Rounds  1
+    END
+    Heading Should Be  pelaaja 1
+    Score Should Be  4 – 4 · tasapelit 0
+    Second Player Wins Rounds  2
+    Game Should Be Over  pelaaja 2 voitti pelin  4 – 6 · tasapelit 0
+
+Game ends when the player beats the computer
     Start Game Against  tekoäly
     # the computer plays paperi, sakset and kivi in turn
-    FOR  ${siirto}  IN  sakset  kivi  paperi  sakset  kivi
+    FOR  ${siirto}  IN  sakset  kivi  paperi
         Choose  ${siirto}
     END
-    Game Should Be Over  voitit pelin  5 – 0 · tasapelit 0
+    Game Should Be Over  voitit pelin  3 – 0 · tasapelit 0
 
-Game ends when the computer wins five times
+Game ends when the computer wins
     Start Game Against  tekoäly
-    FOR  ${siirto}  IN  kivi  paperi  sakset  kivi  paperi
+    FOR  ${siirto}  IN  kivi  paperi  sakset
         Choose  ${siirto}
     END
-    Game Should Be Over  tietokone voitti pelin  0 – 5 · tasapelit 0
+    Game Should Be Over  tietokone voitti pelin  0 – 3 · tasapelit 0
 
 Ended game stays over
     Start Game Against  ihminen
-    Play Two Player Rounds  5  kivi  sakset
+    First Player Wins Rounds  3
     Go To  ${HOME_URL}/peli
-    Game Should Be Over  pelaaja 1 voitti pelin  5 – 0 · tasapelit 0
+    Game Should Be Over  pelaaja 1 voitti pelin  3 – 0 · tasapelit 0
 
 New game can be started after the game has ended
     Start Game Against  ihminen
-    Play Two Player Rounds  5  kivi  sakset
+    First Player Wins Rounds  3
     Click  text="uusi peli"
     Choose  ihminen
     Score Should Be  0 – 0 · tasapelit 0
 
-Quitting before five wins shows no winner
+Quitting before the game has ended shows no winner
     Start Game Against  ihminen
-    Play Two Player Rounds  1  kivi  sakset
+    First Player Wins Rounds  1
     Quit Game
     Heading Should Be  kiitos!
     Get Element Count  .winner  ==  0

@@ -1,12 +1,11 @@
 from kivi_paperi_sakset import KiviPaperiSakset
-from tuomari import OLETUS_VOITTOJA
 
 
 class KPSTekoaly(KiviPaperiSakset):
     # tekoäly injektoidaan, joten sama luokka toimii sekä helpolle
     # että vaikealle tekoälylle
-    def __init__(self, tekoaly, voittoja_tarvitaan=OLETUS_VOITTOJA):
-        super().__init__(voittoja_tarvitaan)
+    def __init__(self, tekoaly):
+        super().__init__()
         self._tekoaly = tekoaly
 
     def _toisen_siirto(self, ensimmaisen_siirto):

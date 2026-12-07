@@ -8,7 +8,7 @@
 
 {% block content %}
 <h1>{{ otsikko }}</h1>
-<p class="goal">pelataan {{ tuomari.voittoja_tarvitaan }} voittoon</p>
+<p class="goal">{{ saanto }}</p>
 <form method="post" action="/siirto" class="choices">
   {% for koodi, nimi in siirrot.items() %}
   <button class="button" name="siirto" value="{{ koodi }}">{{ nimi }}</button>

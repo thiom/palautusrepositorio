@@ -1,11 +1,11 @@
-from tuomari import OLETUS_VOITTOJA, Tuomari
+from tuomari import Tuomari
 
 SALLITUT_SIIRROT = ("k", "p", "s")
 
 
 class KiviPaperiSakset:
-    def __init__(self, voittoja_tarvitaan=OLETUS_VOITTOJA):
-        self.tuomari = Tuomari(voittoja_tarvitaan)
+    def __init__(self):
+        self.tuomari = Tuomari()
 
     # template-metodi: pelin kulku on kaikille pelityypeille sama
     def pelaa(self):
