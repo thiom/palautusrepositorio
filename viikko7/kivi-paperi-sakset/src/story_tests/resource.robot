@@ -48,3 +48,17 @@ Previous Round Should Be
 
 Quit Game
     Click  text="lopeta"
+
+Game Should Be Over
+    [Arguments]  ${voittaja}  ${tilanne}
+    Heading Should Be  kiitos!
+    Get Text  .winner  ==  ${voittaja}
+    Score Should Be  ${tilanne}
+    Get Element Count  .choices  ==  0
+
+Play Two Player Rounds
+    [Arguments]  ${kierroksia}  ${ekan_siirto}  ${tokan_siirto}
+    FOR  ${_}  IN RANGE  ${kierroksia}
+        Choose  ${ekan_siirto}
+        Choose  ${tokan_siirto}
+    END

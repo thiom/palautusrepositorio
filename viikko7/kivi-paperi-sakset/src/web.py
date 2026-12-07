@@ -4,7 +4,7 @@ import secrets
 from flask import Flask, redirect, render_template, request, session
 
 from luo_peli import luo_peli
-from tuomari import EKA, TASAPELI
+from tuomari import EKA, TASAPELI, VOITTOJA_TARVITAAN
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
@@ -18,6 +18,25 @@ pelit = {}
 
 def nykyinen_peli():
     return pelit.get(session.get("peli"))
+
+
+def pelin_voittaja(kaksinpeli, tuomari):
+    voittaja = tuomari.voittaja()
+
+    if voittaja is None:
+        return None
+    if voittaja == EKA:
+        return "pelaaja 1 voitti pelin" if kaksinpeli else "voitit pelin"
+    return "pelaaja 2 voitti pelin" if kaksinpeli else "tietokone voitti pelin"
+
+
+def loppusivu(peli):
+    return render_template(
+        "loppu.html",
+        tuomari=peli.tuomari,
+        voittaja=pelin_voittaja(session.get("kaksinpeli"), peli.tuomari),
+        edellinen=session.get("edellinen"),
+    )
 
 
 def kierroksen_kuvaus(kaksinpeli, ekan_siirto, tokan_siirto, tulos):
@@ -35,7 +54,7 @@ def kierroksen_kuvaus(kaksinpeli, ekan_siirto, tokan_siirto, tulos):
 
 @app.get("/")
 def alku():
-    return render_template("alku.html")
+    return render_template("alku.html", voittoja=VOITTOJA_TARVITAAN)
 
 
 @app.post("/uusi")
@@ -61,6 +80,9 @@ def peli_sivu():
 
     if peli is None:
         return redirect("/")
+
+    if peli.tuomari.peli_paattynyt():
+        return loppusivu(peli)
 
     if not session["kaksinpeli"]:
         otsikko = "sinun siirtosi"
@@ -111,12 +133,14 @@ def siirto():
 @app.post("/lopeta")
 def lopeta():
     peli = pelit.pop(session.get("peli"), None)
-    session.clear()
 
     if peli is None:
         return redirect("/")
 
-    return render_template("loppu.html", tuomari=peli.tuomari)
+    sivu = loppusivu(peli)
+    session.clear()
+
+    return sivu
 
 
 if __name__ == "__main__":

@@ -2,6 +2,12 @@
 
 {% block content %}
 <h1>kiitos!</h1>
+{% if voittaja %}
+<p class="winner">{{ voittaja }}</p>
+{% endif %}
 <p class="score">{{ tuomari.ekan_pisteet }} – {{ tuomari.tokan_pisteet }} · tasapelit {{ tuomari.tasapelit }}</p>
+{% if edellinen %}
+<p class="muted">{{ edellinen }}</p>
+{% endif %}
 <p><a href="/">uusi peli</a></p>
 {% endblock %}

@@ -19,13 +19,19 @@ class KiviPaperiSakset:
 
             print(self.tuomari)
 
+            if self.tuomari.peli_paattynyt():
+                break
+
         print("Kiitos!")
         print(self.tuomari)
 
     # pelaa yhden kierroksen; jos toista siirtoa ei anneta, se kysytään
     # pelityypiltä. Palauttaa toisen siirron ja kierroksen tuloksen,
-    # tai None jos jompikumpi siirto on virheellinen.
+    # tai None jos jompikumpi siirto on virheellinen tai peli on jo päättynyt.
     def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
+        if self.tuomari.peli_paattynyt():
+            return None
+
         if tokan_siirto is None:
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 
