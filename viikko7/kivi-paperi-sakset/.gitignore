@@ -20,3 +20,7 @@ selenium-screenshot-*.png
 # Editorit ja käyttöjärjestelmä
 .vscode
 .DS_Store
+
+# Sovelluksen ja testiselaimen lokit
+robot_server.log
+playwright-log.txt
