@@ -120,3 +120,56 @@ main {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* the number of wins: the choices are words, the chosen one underlined */
+
+.goal,
+.goal-choice legend {
+  color: var(--muted);
+}
+
+.goal {
+  margin: -1rem 0 1.5rem 0;
+}
+
+.goal-choice {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.goal-choice legend {
+  float: left;
+  padding: 0;
+}
+
+/* the radio button itself is hidden but can still be chosen with the keyboard */
+.goal-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.goal-choice label {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.goal-choice label:hover,
+.goal-choice input:checked + label {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.goal-choice input:focus-visible + label {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}

@@ -34,6 +34,12 @@ Start Game Against
     Go To  ${HOME_URL}
     Choose  ${vastustaja}
 
+Start Game To Wins
+    [Arguments]  ${vastustaja}  ${voittoja}
+    Go To  ${HOME_URL}
+    Click  .goal-choice label >> text="${voittoja}"
+    Choose  ${vastustaja}
+
 Heading Should Be
     [Arguments]  ${teksti}
     Get Text  h1  ==  ${teksti}

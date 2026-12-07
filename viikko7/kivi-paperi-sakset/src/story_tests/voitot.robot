@@ -5,8 +5,40 @@ Suite Teardown  Close Browser
 Test Setup      Open Front Page In New Session
 
 *** Test Cases ***
-Front page tells when the game ends
-    Get Text  .muted  ==  peli päättyy, kun jompikumpi saa 5 voittoa
+Front page offers 3, 5 and 10 wins with 5 chosen
+    Get Text  .goal-choice  *=  voittoja
+    Get Element Count  .goal-choice input  ==  3
+    Get Checkbox State  id=voittoja-5  ==  checked
+    Get Checkbox State  id=voittoja-3  ==  unchecked
+
+Game is played to five wins by default
+    Start Game Against  ihminen
+    Get Text  .goal  ==  pelataan 5 voittoon
+
+Game ends after three wins when three is chosen
+    Start Game To Wins  ihminen  3
+    Get Text  .goal  ==  pelataan 3 voittoon
+    Play Two Player Rounds  2  kivi  sakset
+    Heading Should Be  pelaaja 1
+    Play Two Player Rounds  1  kivi  sakset
+    Game Should Be Over  pelaaja 1 voitti pelin  3 – 0 · tasapelit 0
+
+Game continues after five wins when ten is chosen
+    Start Game To Wins  ihminen  10
+    Get Text  .goal  ==  pelataan 10 voittoon
+    Play Two Player Rounds  9  sakset  kivi
+    Heading Should Be  pelaaja 1
+    Score Should Be  0 – 9 · tasapelit 0
+    Play Two Player Rounds  1  sakset  kivi
+    Game Should Be Over  pelaaja 2 voitti pelin  0 – 10 · tasapelit 0
+
+Computer game can be played to three wins
+    Start Game To Wins  tekoäly  3
+    # the computer plays paperi, sakset and kivi in turn
+    FOR  ${siirto}  IN  sakset  kivi  paperi
+        Choose  ${siirto}
+    END
+    Game Should Be Over  voitit pelin  3 – 0 · tasapelit 0
 
 Game continues after four wins
     Start Game Against  ihminen
