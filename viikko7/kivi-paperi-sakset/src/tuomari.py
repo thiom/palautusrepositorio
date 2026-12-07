@@ -8,6 +8,13 @@ VOITTOJA_VAHINTAAN = 3
 JOHTO_VAHINTAAN = 2
 
 
+def saanto():
+    return (
+        f"voittaja tarvitsee vähintään {VOITTOJA_VAHINTAAN} voittoa"
+        f" ja {JOHTO_VAHINTAAN} voiton johdon"
+    )
+
+
 # Luokka pitää kirjaa ensimmäisen ja toisen pelaajan pisteistä sekä tasapelien määrästä.
 class Tuomari:
     def __init__(self):

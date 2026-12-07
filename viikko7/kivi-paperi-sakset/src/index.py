@@ -1,4 +1,5 @@
 from luo_peli import luo_peli
+from tuomari import saanto
 
 
 def main():
@@ -17,7 +18,7 @@ def main():
             break
 
         print(
-            "Peli loppuu kun jollakulla on vähintään kolme voittoa ja kahden voiton johto,"
+            f"Peli loppuu, kun {saanto()},"
             " tai kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
         )
         peli.pelaa()

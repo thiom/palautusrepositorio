@@ -4,7 +4,7 @@ import secrets
 from flask import Flask, redirect, render_template, request, session
 
 from luo_peli import luo_peli
-from tuomari import EKA, JOHTO_VAHINTAAN, TASAPELI, VOITTOJA_VAHINTAAN
+from tuomari import EKA, TASAPELI, saanto
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
@@ -18,13 +18,6 @@ pelit = {}
 
 def nykyinen_peli():
     return pelit.get(session.get("peli"))
-
-
-def saanto():
-    return (
-        f"voittaja tarvitsee vähintään {VOITTOJA_VAHINTAAN} voittoa"
-        f" ja {JOHTO_VAHINTAAN} voiton johdon"
-    )
 
 
 def pelin_voittaja(kaksinpeli, tuomari):

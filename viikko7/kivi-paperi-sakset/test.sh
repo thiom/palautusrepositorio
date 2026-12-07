@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Ajaa kaikki testit yhdellä komennolla: käynnistää sovelluksen ja ajaa
-# Robot Framework -testit selaimella. Toimii macOS:llä ja Linuxilla.
+# Ajaa kaikki testit yhdellä komennolla: ajaa pytest-yksikkötestit, käynnistää
+# sovelluksen ja ajaa Robot Framework -testit selaimella. Toimii macOS:llä ja Linuxilla.
 #
 # Käyttö: ./test.sh
 # Testisovellus käyttää oletuksena porttia 5002, jotta testit voi ajaa
@@ -32,6 +32,9 @@ if [ "$port_check" != 7 ]; then
     echo "Portti $PORT on jo käytössä. Pysäytä käynnissä oleva sovellus tai aseta PORT." >&2
     exit 1
 fi
+
+echo "Ajetaan yksikkötestit..."
+uv run pytest
 
 if [ -z "${SKIP_BROWSER_INSTALL:-}" ]; then
     echo "Asennetaan testiselain (ladataan vain ensimmäisellä kerralla)..."

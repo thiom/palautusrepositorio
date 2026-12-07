@@ -10,12 +10,13 @@ class KiviPaperiSakset:
     # template-metodi: pelin kulku on kaikille pelityypeille sama
     def pelaa(self):
         while True:
-            ekan_siirto = self._ensimmaisen_siirto()
-            tokan_siirto = self._toisen_siirto(ekan_siirto)
-            self._kerro_toisen_siirto(tokan_siirto)
+            kierros = self.pelaa_kierros(self._ensimmaisen_siirto())
 
-            if self.pelaa_kierros(ekan_siirto, tokan_siirto) is None:
+            if kierros is None:
                 break
+
+            tokan_siirto, _ = kierros
+            self._kerro_toisen_siirto(tokan_siirto)
 
             print(self.tuomari)
 
@@ -29,13 +30,15 @@ class KiviPaperiSakset:
     # pelityypiltä. Palauttaa toisen siirron ja kierroksen tuloksen,
     # tai None jos jompikumpi siirto on virheellinen tai peli on jo päättynyt.
     def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
-        if self.tuomari.peli_paattynyt():
+        # ensimmäinen siirto tarkistetaan ennen kuin tekoäly näkee sen,
+        # jotta virheellinen siirto ei päädy tekoälyn muistiin
+        if self.tuomari.peli_paattynyt() or not self._onko_ok_siirto(ekan_siirto):
             return None
 
         if tokan_siirto is None:
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 
-        if not (self._onko_ok_siirto(ekan_siirto) and self._onko_ok_siirto(tokan_siirto)):
+        if not self._onko_ok_siirto(tokan_siirto):
             return None
 
         return tokan_siirto, self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)

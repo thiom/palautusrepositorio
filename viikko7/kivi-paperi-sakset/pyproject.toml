@@ -9,7 +9,12 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "robotframework>=7.5.1",
     "robotframework-browser>=21.1.0",
     "robotframework-browser-batteries>=21.1.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src/tests"]
