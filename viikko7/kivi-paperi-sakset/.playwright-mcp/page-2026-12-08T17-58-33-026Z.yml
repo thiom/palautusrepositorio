@@ -1,0 +1,10 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]: kivi · paperi · sakset
+  - main [ref=e4]:
+    - heading "valitse vastustaja" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - button "ihminen" [ref=e7] [cursor=pointer]
+      - button "tekoäly" [ref=e8] [cursor=pointer]
+      - button "parannettu tekoäly" [ref=e9] [cursor=pointer]
+    - paragraph [ref=e10]: voittaja tarvitsee vähintään 3 voittoa ja 2 voiton johdon

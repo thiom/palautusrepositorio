@@ -9,6 +9,7 @@
 {% block content %}
 <h1>{{ otsikko }}</h1>
 <p class="goal">{{ saanto }}</p>
+<p class="round">kierros {{ tuomari.ekan_pisteet + tuomari.tokan_pisteet + tuomari.tasapelit + 1 }}</p>
 <form method="post" action="/siirto" class="choices">
   {% for koodi, nimi in siirrot.items() %}
   <button class="button" name="siirto" value="{{ koodi }}">{{ nimi }}</button>
